@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-kind-lab
+  labels:
+    app: hello-kind-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-kind-lab
+  template:
+    metadata:
+      labels:
+        app: hello-kind-lab
+    spec:
+      containers:
+        - name: hello-kind-lab
+          image: kind-lab:local
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          imagePullPolicy: IfNotPresent
